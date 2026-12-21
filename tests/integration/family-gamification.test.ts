@@ -170,6 +170,15 @@ describe('gamification', () => {
       category_id: cat!.id, type: 'single_choice', prompt: 'Broken question?', explanation: 'x', status: 'under_review',
       options: [{ text: 'A', is_correct: true }, { text: 'B', is_correct: true }] } });
     expect(invalid.error?.message).toMatch(/exactly 1 correct/);
+    // A question without a genuine source reference cannot leave draft
+    const noRef = await admin.client.rpc('admin_save_question', { p_payload: {
+      category_id: cat!.id, type: 'true_false', prompt: 'Unreferenced claim?', explanation: 'Some explanation', status: 'under_review',
+      options: [{ text: 'True', is_correct: true }, { text: 'False', is_correct: false }] } });
+    expect(noRef.error?.message).toMatch(/source reference/);
+    const noRefApprove = await admin.client.rpc('admin_save_question', { p_payload: {
+      category_id: cat!.id, type: 'true_false', prompt: 'Unreferenced claim?', explanation: 'Some explanation', status: 'approved',
+      options: [{ text: 'True', is_correct: true }, { text: 'False', is_correct: false }] } });
+    expect(noRefApprove.error?.message).toMatch(/source reference/);
 
     const { data: qid, error } = await admin.client.rpc('admin_save_question', { p_payload: {
       category_id: cat!.id, type: 'true_false', prompt: 'Wudu is required before Salah.', explanation: 'Qur\'an 5:6', reference: 'Qur\'an 5:6',
@@ -189,12 +198,12 @@ describe('gamification', () => {
 
     // Bulk import is all-or-nothing
     const badImport = await admin.client.rpc('admin_import_questions', { p_rows: [
-      { category_id: cat!.id, type: 'fill_blank', prompt: 'Zakah is one of the pillars of ____', options: [{ text: 'Islam' }], status: 'approved', explanation: 'e' },
-      { category_id: cat!.id, type: 'matching', prompt: 'Bad matching', options: [{ text: 'A' }], status: 'approved', explanation: 'e' },
+      { category_id: cat!.id, type: 'fill_blank', prompt: 'Zakah is one of the pillars of ____', options: [{ text: 'Islam' }], status: 'approved', explanation: 'Zakah is the third pillar of Islam.', reference: 'Sahih al-Bukhari 8' },
+      { category_id: cat!.id, type: 'matching', prompt: 'Bad matching', options: [{ text: 'A' }], status: 'approved', explanation: 'Bad pair test.', reference: 'Test reference' },
     ], p_quiz_id: quizId as string });
     expect(badImport.error?.message).toMatch(/row\\?":\s*2/);
     const good = await admin.client.rpc('admin_import_questions', { p_rows: [
-      { category_id: cat!.id, type: 'fill_blank', prompt: 'Zakah is one of the pillars of ____', options: [{ text: 'Islam' }], status: 'approved', explanation: 'e' },
+      { category_id: cat!.id, type: 'fill_blank', prompt: 'Zakah is one of the pillars of ____', options: [{ text: 'Islam' }], status: 'approved', explanation: 'Zakah is the third pillar of Islam.', reference: 'Sahih al-Bukhari 8' },
     ], p_quiz_id: quizId as string });
     expect((good.data as any).imported).toBe(1);
 

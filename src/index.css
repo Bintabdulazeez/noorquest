@@ -1,111 +1,112 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/outfit';
+@import '@fontsource/amiri/400.css';
+@import '@fontsource/amiri/700.css';
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/* Brand system. The default Tailwind palette is reset so no green (or any
+   off-brand colour) can be used anywhere in the UI. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --color-royal: #30204f;
+  --color-deep: #211638;
+  --color-gold: #f2b84b;
+  --color-cream: #fff4e5;
+  --color-pink: #e9a5b1;
+  --color-mist: #faf8fc;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  --color-purple-50: #f5f2fa;
+  --color-purple-100: #eae4f4;
+  --color-purple-200: #d5cae8;
+  --color-purple-300: #b6a6d4;
+  --color-purple-400: #8f78b8;
+  --color-purple-500: #6b5496;
+  --color-purple-600: #4e3a78;
+  --color-purple-700: #3b2a61;
+  --color-purple-800: #30204f;
+  --color-purple-900: #211638;
+  --color-purple-950: #150d25;
+
+  --color-gold-50: #fff8ea;
+  --color-gold-100: #fdefd0;
+  --color-gold-200: #fadfa0;
+  --color-gold-300: #f6cb72;
+  --color-gold-400: #f2b84b;
+  --color-gold-500: #e09d24;
+  --color-gold-600: #b97b14;
+  --color-gold-700: #8a5a0c;
+
+  --color-rose-50: #fdf3f5;
+  --color-rose-100: #fae4e8;
+  --color-rose-200: #f4cad2;
+  --color-rose-300: #e9a5b1;
+  --color-rose-400: #dc7f91;
+  --color-rose-500: #c95c73;
+  --color-rose-600: #a8435a;
+  --color-rose-700: #84354a;
+
+  --color-ink-50: #f7f6f9;
+  --color-ink-100: #eeecf2;
+  --color-ink-200: #dcd8e4;
+  --color-ink-300: #bdb7c9;
+  --color-ink-400: #958da6;
+  --color-ink-500: #6f6782;
+  --color-ink-600: #554e66;
+  --color-ink-700: #3f3a4d;
+  --color-ink-800: #2a2634;
+  --color-ink-900: #1b1822;
+
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, 'Amiri', sans-serif;
+  --font-display: 'Outfit Variable', 'Plus Jakarta Sans Variable', ui-sans-serif, 'Amiri', sans-serif;
+  --font-arabic: 'Amiri', 'Noto Naskh Arabic', 'Geeza Pro', 'Traditional Arabic', serif;
+
+  --shadow-soft: 0 1px 2px rgb(33 22 56 / 0.04), 0 4px 16px rgb(33 22 56 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(33 22 56 / 0.05), 0 12px 32px rgb(33 22 56 / 0.10);
+  --shadow-glow: 0 0 0 4px rgb(242 184 75 / 0.25);
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-mist text-ink-800 font-sans antialiased;
+    font-feature-settings: 'ss01';
   }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+  h1, h2, h3, h4 { @apply font-display text-purple-900 tracking-tight; }
+  :focus-visible { @apply outline-none ring-4 ring-gold-300 ring-offset-2 ring-offset-white; }
+  ::selection { @apply bg-gold-200 text-purple-900; }
+  [dir='rtl'], .arabic { font-family: var(--font-arabic); }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+@utility arabic {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 1.9;
 }
 
-body {
-  margin: 0;
+/* Subtle eight-point-star geometric pattern */
+@utility pattern-stars {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23F2B84B' stroke-opacity='0.16' stroke-width='1'%3E%3Crect x='18' y='18' width='20' height='20'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='4'/%3E%3C/g%3E%3C/svg%3E");
+}
+@utility pattern-stars-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%2330204F' stroke-opacity='0.05' stroke-width='1'%3E%3Crect x='18' y='18' width='20' height='20'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='4'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
