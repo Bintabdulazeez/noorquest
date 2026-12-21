@@ -54,7 +54,7 @@ export default function DashboardPage() {
         <Stat icon={Trophy} label="Total points" value={d.total_points.toLocaleString()} tone="gold" />
         <Stat icon={BookOpenCheck} label="Quizzes completed" value={d.quizzes_completed} sub={`${d.attempts_total} attempts`} tone="purple" />
         <Stat icon={Percent} label="Average score" value={d.average_score != null ? `${Math.round(d.average_score)}%` : '—'} tone="pink" />
-        <Stat icon={Flame} label="Learning streak" value={`${d.streak} ${d.streak === 1 ? 'day' : 'days'}`} sub={`Best: ${d.longest_streak}`} tone="gold" />
+        <Stat icon={Flame} label="Learning streak" value={`${d.streak} ${d.streak === 1 ? 'day' : 'days'}`} sub={d.longest_streak ? `Best: ${d.longest_streak} ${d.longest_streak === 1 ? 'day' : 'days'}` : 'Learn today to start one!'} tone="gold" />
       </section>
 
       <div className="grid gap-6 lg:grid-cols-3">
