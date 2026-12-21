@@ -4,6 +4,8 @@ export function friendlyError(err: unknown): string {
   const e = err as { message?: string; code?: string; status?: number };
   const msg = e.message ?? String(err);
   if (/Failed to fetch|NetworkError|network/i.test(msg)) return 'We could not reach the server. Check your internet connection and try again.';
+  if (/schema cache|relation .* does not exist|PGRST20[25]/i.test(msg) || e.code === 'PGRST205' || e.code === '42P01') return 'The database is not set up yet: the migrations have not been applied to this Supabase project.';
+  if (/Invalid API key|No API key|invalid.*apikey/i.test(msg)) return 'This site is using an invalid Supabase key. Check VITE_SUPABASE_ANON_KEY in your hosting settings and redeploy.';
   if (/Invalid login credentials/i.test(msg)) return 'That email and password do not match. Please try again.';
   if (/Email not confirmed/i.test(msg)) return 'Please confirm your email first — check your inbox for the verification link.';
   if (/User already registered|already been registered/i.test(msg)) return 'An account with this email already exists. Try signing in instead.';

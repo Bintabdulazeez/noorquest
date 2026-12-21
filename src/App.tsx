@@ -8,6 +8,7 @@ import { homePathFor, useAuth } from '@/features/auth/AuthProvider';
 import { Spinner } from '@/components/ui/misc';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
+import { isConfigured } from '@/lib/supabase';
 
 // Public
 const LandingPage = lazy(() => import('@/features/landing/LandingPage'));
@@ -109,9 +110,19 @@ function NotFound() {
   );
 }
 
+function ConfigWarning() {
+  if (isConfigured) return null;
+  return (
+    <div role="alert" className="fixed inset-x-0 top-0 z-[100] bg-rose-600 px-4 py-2 text-center text-sm font-semibold text-white">
+      This site is not connected to its database: VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY were not set when it was built. Add them in your hosting settings and redeploy.
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <Suspense fallback={<FullPageSpinner />}>
+      <ConfigWarning />
       <Routes>
         <Route element={<PublicLayout />}>
           <Route index element={<S><LandingPage /></S>} />

@@ -66,5 +66,9 @@ export const useQuizDetails = (id: string) => useQuery({ queryKey: ['quiz', id],
 export const useReview = (attemptId: string) => useQuery({ queryKey: ['review', attemptId], queryFn: () => rpc<Review>('get_attempt_review', { p_attempt_id: attemptId }) });
 export const useAgeGroups = () => useQuery({
   queryKey: ['age-groups'], staleTime: 10 * 60_000,
-  queryFn: async () => (await supabase.from('age_groups').select('*').order('sort_order')).data ?? [],
+  queryFn: async () => {
+    const { data, error } = await supabase.from('age_groups').select('*').order('sort_order');
+    if (error) throw error;
+    return data;
+  },
 });

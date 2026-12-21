@@ -29,7 +29,12 @@ export default function RegisterPage() {
 
   const ages = useQuery({
     queryKey: ['age-groups-public'],
-    queryFn: async () => (await supabase.from('age_groups').select('id, slug, name, level_label, min_age, max_age').eq('is_active', true).order('sort_order')).data ?? [],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('age_groups').select('id, slug, name, level_label, min_age, max_age').eq('is_active', true).order('sort_order');
+      if (error) throw error;
+      if (!data.length) throw new Error('No age groups are set up yet. An administrator needs to add them in Admin → Settings → Age groups.');
+      return data;
+    },
   });
   const selectedAge = useMemo(() => ages.data?.find((a) => a.slug === form.age_group), [ages.data, form.age_group]);
   const needsConsent = type === 'student' && !!selectedAge && (selectedAge.max_age ?? 99) < 13;
@@ -86,11 +91,17 @@ export default function RegisterPage() {
         </Field>
         {type === 'student' && (
           <Field label="Age group" htmlFor="age_group" error={errors.age_group} hint="This helps us suggest quizzes. You can learn at any level you like.">
-            <Select id="age_group" value={form.age_group} onChange={set('age_group')} aria-invalid={!!errors.age_group}>
-              <option value="">Choose an age group…</option>
+            <Select id="age_group" value={form.age_group} onChange={set('age_group')} aria-invalid={!!errors.age_group} disabled={!ages.data}>
+              <option value="">{ages.isPending ? 'Loading age groups…' : ages.isError ? 'Age groups unavailable' : 'Choose an age group…'}</option>
               {ages.data?.map((a) => <option key={a.slug} value={a.slug}>{a.name} · {a.level_label}</option>)}
             </Select>
           </Field>
+        )}
+        {type === 'student' && ages.isError && (
+          <div role="alert" className="-mt-2 rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">
+            We couldn't load the age groups: {friendlyError(ages.error)}{' '}
+            <button type="button" className="font-semibold underline" onClick={() => ages.refetch()}>Try again</button>
+          </div>
         )}
         {needsConsent && (
           <label className="flex items-start gap-3 rounded-2xl bg-cream p-4 text-sm text-purple-900">

@@ -31,6 +31,8 @@ describe('utils', () => {
   it('turns server errors into friendly messages', () => {
     expect(friendlyError({ message: 'new row violates row-level security policy' })).toMatch(/permission/);
     expect(friendlyError({ message: 'Failed to fetch' })).toMatch(/internet/);
+    expect(friendlyError({ code: 'PGRST205', message: "Could not find the table 'public.age_groups' in the schema cache" })).toMatch(/migrations/);
+    expect(friendlyError({ message: 'Invalid API key' })).toMatch(/VITE_SUPABASE_ANON_KEY/);
     expect(friendlyError({ message: 'Question is not valid: Add a source reference' })).toBe('Please fix: Add a source reference');
   });
 });
