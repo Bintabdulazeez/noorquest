@@ -14,14 +14,14 @@ export const CSV_TEMPLATE = [
 const TYPES = ['single_choice', 'multiple_choice', 'true_false', 'fill_blank', 'matching', 'arabic_completion'] as const;
 const rowSchema = z.object({
   type: z.enum(TYPES, { message: `type must be one of ${TYPES.join(', ')}` }),
-  prompt: z.string().trim().min(3, 'prompt is required (3+ characters)').max(1000),
+  prompt: z.string({ message: 'prompt is required' }).trim().min(3, 'prompt is required (3+ characters)').max(1000),
   prompt_arabic: z.string().trim().max(1000).optional().default(''),
-  options: z.string().trim().min(1, 'options are required'),
+  options: z.string({ message: 'options are required' }).trim().min(1, 'options are required'),
   correct: z.string().trim().optional().default(''),
-  explanation: z.string().trim().min(1, 'explanation is required').max(2000),
+  explanation: z.string({ message: 'explanation is required' }).trim().min(1, 'explanation is required').max(2000),
   reference: z.string().trim().max(500).optional().default(''),
   difficulty: z.enum(['beginner', 'easy', 'intermediate', 'advanced', 'expert']).optional().default('beginner'),
-  category_slug: z.string().trim().min(1, 'category_slug is required'),
+  category_slug: z.string({ message: 'category_slug is required' }).trim().min(1, 'category_slug is required'),
   status: z.enum(['draft', 'under_review'], { message: 'status must be draft or under_review (approval happens in review)' }).optional().default('draft'),
 });
 
