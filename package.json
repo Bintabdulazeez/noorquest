@@ -13,12 +13,13 @@
     "test:integration": "vitest run tests/integration",
     "test:e2e": "playwright test --trace off",
     "test:all": "npm run test && npm run test:integration && npm run test:e2e",
-    "seed:build": "node scripts/build-seed.mjs",
+    "seed:build": "node scripts/build-seed.mjs && node scripts/build-setup-sql.mjs",
     "icons": "node scripts/make-icons.mjs",
     "db:start": "supabase start",
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types typescript --local > src/lib/database.types.ts",
-    "create-admin": "node scripts/create-admin.mjs"
+    "create-admin": "node scripts/create-admin.mjs",
+    "setup-sql": "node scripts/build-setup-sql.mjs"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^5.3.1",

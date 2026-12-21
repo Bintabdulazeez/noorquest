@@ -44,8 +44,10 @@ The `bootstrap_admin` database function can only be executed with the service-ro
 
 ## Deployment (Vercel + Supabase)
 
-1. Create a Supabase project, then run `npx supabase link --project-ref <ref>` and `npx supabase db push`.
-2. Load the starter content: run `supabase/seed.sql` once in the SQL editor (read *Content accuracy* first).
+1. Create a Supabase project and set up the database, either way:
+   - **No terminal:** open `supabase/setup-all.sql`, copy all of it, paste it into **Supabase → SQL Editor → New query** and click **Run**, once, on a new project. It contains every migration plus the starter content (read *Content accuracy* first).
+   - **CLI:** `npx supabase link --project-ref <ref>` then `npx supabase db push --include-seed`.
+2. Regenerate `setup-all.sql` with `npm run setup-sql` whenever migrations or seed content change.
 3. In **Auth settings**:
    - Keep email confirmation on.
    - Set the Site URL to your domain and add `https://<domain>/auth/callback` and `https://<domain>/reset-password` as redirect URLs.
